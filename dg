@@ -1,0 +1,915 @@
+;//  STC8G2K32S2@12MHz
+       P0M1  EQU  93H
+       P0M0  EQU  94H
+       P1M1  EQU  91H
+       P1M0  EQU  92H
+       P2M1  EQU  95H
+       P2M0  EQU  96H
+       P3M1  EQU  0B1H
+       P3M0  EQU  0B2H
+       P4    EQU  0C0H
+       P4M1  EQU  0B3H
+       P4M0  EQU  0B4H
+       P5    EQU  0C8H
+       P5M1  EQU  0C9H
+       P5M0  EQU  0CAH
+
+       CKSET      EQU  0FE00H
+       CLK_DIV    EQU  0FE01H
+       IRC24MCR   EQU  0FE02H
+       XOSCCR     EQU  0FE03H
+       IRC32KCR   EQU  0FE04H
+       MCLKOCR    EQU  0FE05H
+       P_SW1      EQU  0A2H
+       P_SW2      EQU  0BAH
+       AUXR1      EQU  0A2H
+       IAP_DATA   EQU  0C2H
+       IAP_ADDH   EQU  0C3H
+       IAP_ADDL   EQU  0C4H
+       IAP_CMD    EQU  0C5H
+       IAP_TRIG   EQU  0C6H
+       IAP_CON    EQU  0C7H
+
+       ADC_CONTR  EQU  0BCH
+       ADC_DH     EQU  0BDH
+       ADC_DL     EQU  0BEH
+       ADC_CFG    EQU  0DEH
+       ADC_TIM    EQU  0FEA8H
+
+       AUXR     EQU  8EH
+       CCON     EQU  0D8H
+       CMOD     EQU  0D9H
+       CL       EQU  0E9H
+       CH       EQU  0F9H
+       CCAPM0   EQU  0DAH
+       CCAP0L   EQU  0EAH
+       CCAP0H   EQU  0FAH
+       PCA_PWM0 EQU  0F2H
+       CCAPM1   EQU  0DBH
+       CCAP1L   EQU  0EBH
+       CCAP1H   EQU  0FBH
+       PCA_PWM1 EQU  0F3H
+       CCAPM2   EQU  0DCH
+       CCAP2L   EQU  0ECH
+       CCAP2H   EQU  0FCH
+       PCA_PWM2 EQU  0F4H
+       CCAPM3   EQU  0DDH
+       CCAP3L   EQU  0EDH
+       CCAP3H   EQU  0FDH
+
+       CCF0  BIT  CCON.0
+       CCF1  BIT  CCON.1
+       CR    BIT  CCON.6
+       CF    BIT  CCON.7
+
+       SUN0  BIT  P4.2
+       SUN1  BIT  P4.1
+       CH_G  BIT  P3.6
+       CH_B  BIT  P3.3
+       OUTW  BIT  P2.2
+       OUTR  BIT  P2.1
+       OUTG  BIT  P2.0
+       R_LE  BIT  P1.4
+       R_CK  BIT  P1.5
+       R_DI  BIT  P1.6
+       G_LE  BIT  P4.0
+       G_CK  BIT  P1.7
+       G_DI  BIT  P5.4
+       ROW0  BIT  P5.3
+       ROW1  BIT  P0.4
+       ROW2  BIT  P0.2
+       ROW3  BIT  P0.0
+       ROW4  BIT  P0.1
+       ROW5  BIT  P4.6
+       ROW6  BIT  P0.3
+       ROW7  BIT  P5.2
+       ROW8  BIT  P0.6
+       ROW9  BIT  P1.0
+       ROW10 BIT  P0.7
+       ROW11 BIT  P0.5
+       ROW12 BIT  P1.3
+       ROW13 BIT  P4.7
+       ROW14 BIT  P1.1
+       ROW15 BIT  P1.2
+
+       LED_Y    EQU  30H
+       LED_X    EQU  31H
+       LED_ROWH EQU  32H
+       LED_ROWL EQU  33H
+       LED_WORD EQU  33H
+       TIME     EQU  34H
+       NO_CH    EQU  35H
+       NO_CH0   EQU  36H
+       NO_CH1   EQU  37H
+       NO_CH2   EQU  38H
+       NO_CH3   EQU  39H
+       NO_CH4   EQU  3AH
+       DIS_BIT  EQU  3BH
+       D_SUN    EQU  3CH
+       NO_SUN0  EQU  3DH
+       NO_SUN1  EQU  3EH
+       NO_SUN2  EQU  3FH
+       NO_SUN3  EQU  40H
+       NO_SUN4  EQU  41H
+
+       DATAH0   EQU  0A0H
+
+       ORG 0000H
+       LJMP START
+       ORG 0050H
+START: MOV SP, #60H
+       MOV P0M0, #0FFH
+       MOV P0M1, #00H
+       MOV P1M0, #0FH
+       MOV P1M1, #00H
+       MOV P2M0, #07H
+       MOV P2M1, #00H
+       MOV P3M0, #48H
+       MOV P3M1, #48H
+       MOV P4M0, #0C2H
+       MOV P4M1, #02H
+       MOV P5M0, #0CH
+       MOV P5M1, #00H
+       MOV P_SW2, #80H
+
+       MOV A, #02H
+       MOV DPTR, #CLK_DIV
+       MOVX @DPTR, A
+
+       SETB ROW0
+       SETB ROW1
+       SETB ROW2
+       SETB ROW3
+       SETB ROW4
+       SETB ROW5
+       SETB ROW6
+       SETB ROW7
+       SETB ROW8
+       SETB ROW9
+       SETB ROW10
+       SETB ROW11
+       SETB ROW12
+       SETB ROW13
+       SETB ROW14
+       SETB ROW15
+
+       CLR OUTW
+       CLR OUTR
+       CLR OUTG
+
+       MOV D_SUN, #10
+
+LOOP:  LCALL GET_SUN
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #00H, LOOP00
+       CLR OUTW
+       SETB OUTR
+       CLR OUTG
+       JMP LOOP1
+LOOP00:CJNE A, #01H, LOOP01
+       CLR OUTW
+       CLR OUTR
+       SETB OUTG
+       JMP LOOP2
+LOOP01:CJNE A, #02H, LOOP02
+       CLR OUTW
+       SETB OUTR
+       CLR OUTG
+       JMP LOOP3
+LOOP02:CJNE A, #03H, LOOP03
+       CLR OUTW
+       SETB OUTR
+       CLR OUTG
+       JMP LOOP4
+LOOP03:MOV NO_CH, #00H
+       JMP LOOP1
+
+LOOP1: MOV TIME, #250
+LOOP10:MOV LED_WORD, #00H
+       LCALL DISR
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #00H, LOOP12
+       DJNZ TIME, LOOP10
+
+       MOV TIME, #250
+LOOP11:MOV LED_WORD, #01H
+       LCALL DISR
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #00H, LOOP12
+       DJNZ TIME, LOOP11
+
+LOOP12:LJMP LOOP
+
+LOOP2: MOV TIME, #250
+LOOP20:MOV LED_WORD, #02H
+       LCALL DISG
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #01H, LOOP22
+       DJNZ TIME, LOOP20
+
+       MOV TIME, #250
+LOOP21:MOV LED_WORD, #03H
+       LCALL DISG
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #01H, LOOP22
+       DJNZ TIME, LOOP21
+
+LOOP22:LJMP LOOP
+
+LOOP3: MOV TIME, #250
+LOOP30:MOV LED_WORD, #04H
+       LCALL DISR
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #02H, LOOP32
+       DJNZ TIME, LOOP30
+
+       MOV TIME, #250
+LOOP31:MOV LED_WORD, #05H
+       LCALL DISR
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #02H, LOOP32
+       DJNZ TIME, LOOP31
+
+LOOP32:LJMP LOOP
+
+LOOP4: MOV TIME, #250
+LOOP40:MOV LED_WORD, #06H
+       LCALL DISR
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #03H, LOOP42
+       DJNZ TIME, LOOP40
+
+       MOV TIME, #250
+LOOP41:MOV LED_WORD, #07H
+       LCALL DISR
+       LCALL GET_CH
+       MOV A, NO_CH
+       CJNE A, #03H, LOOP42
+       DJNZ TIME, LOOP41
+
+LOOP42:LJMP LOOP
+
+HERE:  LJMP LOOP
+
+GET_CH:  MOV NO_CH, #00H
+
+         CLR A
+         MOV C, CH_G
+         MOV ACC.0, C
+         MOV C, CH_B
+         MOV ACC.1, C
+         MOV NO_CH0, A
+
+         CLR A
+         MOV C, CH_G
+         MOV ACC.0, C
+         MOV C, CH_B
+         MOV ACC.1, C
+         MOV NO_CH1, A
+
+         CLR A
+         MOV C, CH_G
+         MOV ACC.0, C
+         MOV C, CH_B
+         MOV ACC.1, C
+         MOV NO_CH2, A
+
+         CLR A
+         MOV C, CH_G
+         MOV ACC.0, C
+         MOV C, CH_B
+         MOV ACC.1, C
+         MOV NO_CH3, A
+
+         CLR A
+         MOV C, CH_G
+         MOV ACC.0, C
+         MOV C, CH_B
+         MOV ACC.1, C
+         MOV NO_CH4, A
+
+         MOV A, NO_CH0
+         CJNE A, NO_CH1, GET_CHRE
+         CJNE A, NO_CH2, GET_CHRE
+         CJNE A, NO_CH3, GET_CHRE
+         CJNE A, NO_CH4, GET_CHRE
+         MOV NO_CH, A
+
+GET_CHRE:RET
+
+GET_SUN:  CLR A
+          MOV C, SUN1
+          MOV ACC.0, C
+          MOV C, SUN0
+          MOV ACC.1, C
+          MOV NO_SUN0, A
+
+          CLR A
+          MOV C, SUN1
+          MOV ACC.0, C
+          MOV C, SUN0
+          MOV ACC.1, C
+          MOV NO_SUN1, A
+
+          CLR A
+          MOV C, SUN1
+          MOV ACC.0, C
+          MOV C, SUN0
+          MOV ACC.1, C
+          MOV NO_SUN2, A
+
+          CLR A
+          MOV C, SUN1
+          MOV ACC.0, C
+          MOV C, SUN0
+          MOV ACC.1, C
+          MOV NO_SUN3, A
+
+          CLR A
+          MOV C, SUN1
+          MOV ACC.0, C
+          MOV C, SUN0
+          MOV ACC.1, C
+          MOV NO_SUN4, A
+
+          MOV A, NO_SUN0
+          CJNE A, NO_SUN1, GET_SUNRE
+          CJNE A, NO_SUN2, GET_SUNRE
+          CJNE A, NO_SUN3, GET_SUNRE
+          CJNE A, NO_SUN4, GET_SUNRE
+
+          CJNE A, #03H, GET_SUN0
+          MOV D_SUN, #9
+          JMP GET_SUNRE
+
+GET_SUN0: CJNE A, #01H, GET_SUN1
+          MOV D_SUN, #3
+          JMP GET_SUNRE
+
+GET_SUN1: CJNE A, #00H, GET_SUN2
+          MOV D_SUN, #1
+          JMP GET_SUNRE
+
+GET_SUN2: MOV D_SUN, #9
+
+GET_SUNRE:RET
+
+DISR:  LCALL LED_CLRG
+       MOV DPTR, #LED_DATA
+       MOV A, LED_WORD
+       MOV B, #128
+       CLR C
+       MUL AB
+       MOV R4, A
+       MOV R3, B
+
+       MOV R1, #00H
+       MOV R2, #00H
+       ;MOV R3, #00H
+       ;MOV R4, #00H
+       MOV R5, #00H
+       MOV R6, DPH
+       MOV R7, DPL
+       LCALL NADD
+       MOV DPH, R3
+       MOV DPL, R4
+
+       MOV LED_Y, #16
+       MOV LED_ROWH, #0FFH
+       MOV LED_ROWL, #0FEH
+DISR0: MOV LED_X, #8
+       MOV R0, #20H
+DISR1: CLR A
+       MOVC A, @A+DPTR
+       MOV @R0, A
+       INC R0
+       INC DPTR
+       DJNZ LED_X, DISR1
+       LCALL LED_SENDRN
+       SETB R_LE
+       NOP
+       NOP
+       CLR R_LE
+       NOP
+       LCALL LED_SET_ROW
+       LCALL LED_YSH
+       LCALL LED_SET_CLR
+       LCALL LED_YSL
+       DJNZ LED_Y, DISR0
+
+       RET
+
+DISG:  LCALL LED_CLRR
+       MOV DPTR, #LED_DATA
+       MOV A, LED_WORD
+       MOV B, #128
+       CLR C
+       MUL AB
+       MOV R4, A
+       MOV R3, B
+
+       MOV R1, #00H
+       MOV R2, #00H
+       ;MOV R3, #00H
+       ;MOV R4, #00H
+       MOV R5, #00H
+       MOV R6, DPH
+       MOV R7, DPL
+       LCALL NADD
+       MOV DPH, R3
+       MOV DPL, R4
+
+       MOV LED_Y, #16
+       MOV LED_ROWH, #0FFH
+       MOV LED_ROWL, #0FEH
+DISG0: MOV LED_X, #8
+       MOV R0, #20H
+DISG1: CLR A
+       MOVC A, @A+DPTR
+       MOV @R0, A
+       INC R0
+       INC DPTR
+       DJNZ LED_X, DISG1
+       LCALL LED_SENDGN
+       SETB G_LE
+       NOP
+       NOP
+       CLR G_LE
+       NOP
+       LCALL LED_SET_ROW
+       LCALL LED_YSH
+       LCALL LED_SET_CLR
+       LCALL LED_YSL
+       DJNZ LED_Y, DISG0
+
+       RET
+
+DISY:  MOV DPTR, #LED_DATA
+       MOV A, LED_WORD
+       MOV B, #128
+       CLR C
+       MUL AB
+       MOV R4, A
+       MOV R3, B
+
+       MOV R1, #00H
+       MOV R2, #00H
+       ;MOV R3, #00H
+       ;MOV R4, #00H
+       MOV R5, #00H
+       MOV R6, DPH
+       MOV R7, DPL
+       LCALL NADD
+       MOV DPH, R3
+       MOV DPL, R4
+
+       MOV LED_Y, #16
+       MOV LED_ROWH, #0FFH
+       MOV LED_ROWL, #0FEH
+DISY0: MOV LED_X, #8
+       MOV R0, #20H
+DISY1: CLR A
+       MOVC A, @A+DPTR
+       MOV @R0, A
+       INC R0
+       INC DPTR
+       DJNZ LED_X, DISY1
+       LCALL LED_SENDRN
+       LCALL LED_SENDGN
+       SETB R_LE
+       SETB G_LE
+       NOP
+       NOP
+       CLR R_LE
+       CLR G_LE
+       NOP
+       LCALL LED_SET_ROW
+       LCALL LED_YSH
+       LCALL LED_SET_CLR
+       LCALL LED_YSL
+       DJNZ LED_Y, DISY0
+
+       RET
+
+LED_SET_CLR:  SETB ROW0
+              SETB ROW1
+              SETB ROW2
+              SETB ROW3
+              SETB ROW4
+              SETB ROW5
+              SETB ROW6
+              SETB ROW7
+              SETB ROW8
+              SETB ROW9
+              SETB ROW10
+              SETB ROW11
+              SETB ROW12
+              SETB ROW13
+              SETB ROW14
+              SETB ROW15
+              RET
+
+LED_SET_ROW:  MOV A, LED_ROWL
+              MOV C, ACC.0
+              MOV ROW0, C
+              MOV C, ACC.1
+              MOV ROW1, C
+              MOV C, ACC.2
+              MOV ROW2, C
+              MOV C, ACC.3
+              MOV ROW3, C
+              MOV C, ACC.4
+              MOV ROW4, C
+              MOV C, ACC.5
+              MOV ROW5, C
+              MOV C, ACC.6
+              MOV ROW6, C
+              MOV C, ACC.7
+              MOV ROW7, C
+
+              MOV A, LED_ROWH
+              MOV C, ACC.0
+              MOV ROW8, C
+              MOV C, ACC.1
+              MOV ROW9, C
+              MOV C, ACC.2
+              MOV ROW10, C
+              MOV C, ACC.3
+              MOV ROW11, C
+              MOV C, ACC.4
+              MOV ROW12, C
+              MOV C, ACC.5
+              MOV ROW13, C
+              MOV C, ACC.6
+              MOV ROW14, C
+              MOV C, ACC.7
+              MOV ROW15, C
+
+              SETB C
+              MOV A, LED_ROWL
+              RLC A
+              MOV LED_ROWL, A
+              MOV A, LED_ROWH
+              RLC A
+              MOV LED_ROWH, A
+
+              RET
+
+LED_CLRG:  MOV LED_X, #8
+LED_CLRG0: MOV A, #00H
+           LCALL LED_SENDG
+           DJNZ LED_X, LED_CLRG0
+           SETB G_LE
+           NOP
+           CLR G_LE
+           NOP
+           RET
+
+LED_CLRR:  MOV LED_X, #8
+LED_CLRR0: MOV A, #00H
+           LCALL LED_SENDR
+           DJNZ LED_X, LED_CLRR0
+           SETB R_LE
+           NOP
+           CLR R_LE
+           NOP
+           RET
+
+LED_SENDGN:  MOV R0, #27H
+             MOV R1, #8
+LED_SENDGN0: MOV A, @R0
+             LCALL LED_SENDG
+             DEC R0
+             DJNZ R1, LED_SENDGN0
+             RET
+
+LED_SENDRN:  MOV R0, #27H
+             MOV R1, #8
+LED_SENDRN0: MOV A, @R0
+             LCALL LED_SENDR
+             DEC R0
+             DJNZ R1, LED_SENDRN0
+             RET
+
+LED_SENDR:  MOV R2, #8
+            CLR C
+LED_SENDR0: CLR R_CK
+            RLC A
+            MOV R_DI, C
+            SETB R_CK
+            DJNZ R2, LED_SENDR0
+            CLR R_CK
+            RET
+
+LED_SENDG:  MOV R2, #8
+            CLR C
+LED_SENDG0: CLR G_CK
+            RLC A
+            MOV G_DI, C
+            SETB G_CK
+            DJNZ R2, LED_SENDG0
+            CLR G_CK
+            RET
+
+YS1S:  MOV  R3, #100
+YS1S0: LCALL YSADJ
+       DJNZ R3, YS1S0
+       NOP
+       RET
+
+YS0S1:  MOV  R3, #10
+YS0S10: LCALL YSADJ
+        DJNZ R3, YS0S10
+        NOP
+        RET
+
+YS0S2:  MOV  R3, #20
+YS0S20: LCALL YSADJ
+        DJNZ R3, YS0S20
+        NOP
+        RET
+
+YSADJ:  MOV A, #24      ;?????,??MHz
+        MOV R2, A
+YSADJ0: MOV R1, #57
+YSADJ1: MOV R0, #57
+YSADJ2: DJNZ R0, YSADJ2
+        DJNZ R1, YSADJ1
+        DJNZ R2, YSADJ0
+
+        MOV R0, #188
+YSADJ3: DJNZ R0, YSADJ3
+
+        RET
+
+LED_YSH:  MOV R0, D_SUN
+LED_YSH0: MOV R1, #249
+LED_YSH1: DJNZ R1, LED_YSH1
+          DJNZ R0, LED_YSH0
+          RET
+
+LED_YSL:  MOV A, #10
+          CLR C
+          SUBB A, D_SUN
+          MOV R0, A
+LED_YSL0: MOV R1, #249
+LED_YSL1: DJNZ R1, LED_YSL1
+          DJNZ R0, LED_YSL0
+          RET
+
+NADD:
+;??????????? (R3R4+R6R7)=(R3R4)
+;??    :R3,R4,R6,R7
+;????:ACC
+;????:2??
+;??    :R3,R4,CF
+         MOV    A,R4
+         ADD    A,R7
+         MOV    R4,A
+         MOV    A,R3
+         ADDC   A,R6
+         MOV    R3,A
+         RET
+
+NSUB:
+;??????????? (R3R4-R6R7)=(R3R4)
+;??    :R3,R4,R6,R7
+;????:ACC
+;????:2??
+;??    :R3,R4
+      MOV   A,R4
+      CLR   C
+      SUBB  A,R7
+      MOV   R4,A
+      MOV   A,R3
+      SUBB  A,R6
+      MOV   R3,A
+      RET
+
+;??????????? (R2R3R4*R6R7)=(R1R5R2R3R4)
+;??    :R2,R3,R4,R6,R7
+;????:ACC,B
+;????:2??
+;??    :R1,R5,R2,R3,R4
+NMUL32   :MOV    A,R4
+          MOV    B,R7
+          MUL    AB
+          XCH    A,R4
+          MOV    R5,B
+          MOV    B,R6
+          MUL    AB
+          ADD    A,R5
+          MOV    R5,A
+          CLR    A
+          ADDC   A,B
+          MOV    R1,A
+          MOV    A,R3
+          MOV    B,R7
+          MUL    AB
+          ADD    A,R5
+          MOV    R5,A
+          MOV    A,B
+          ADDC   A,R1
+          MOV    R1,A
+          CLR    A
+          ADDC   A,#00H
+          XCH    A,R3
+          MOV    B,R6
+          MUL    AB
+          ADD    A,R1
+          MOV    R1,A
+          MOV    A,B
+          ADDC   A,R3
+          XCH    A,R5
+          MOV    R3,A
+          MOV    A,R2
+          MOV    B,R7
+          MUL    AB
+          ADD    A,R1
+          MOV    R1,A
+          MOV    A,B
+          ADDC   A,R5
+          MOV    R5,A
+          CLR    A
+          ADDC   A,#00H
+          XCH    A,R2
+          MOV    B,R6
+          MUL    AB
+          ADD    A,R5
+          MOV    R5,A
+          MOV    A,B
+          ADDC   A,R2
+          XCH    A,R1
+          MOV    R2,A
+          CLR    OV
+          RET
+
+NDIV42:
+;?????????? (R5R2R3R4/R6R7)=(R2)R3R4 ??R6R7
+;??    :R5,R2,R3,R4,R6,R7
+;????:ACC,B,F0
+;????:4??
+;??    :(R2),R3,R4,R6,R7,OV
+          MOV    A,R1
+          PUSH   A
+          MOV    B,#00H
+NDV421   :MOV    A,R2
+          CLR    C
+          SUBB   A,R7
+          MOV    R1,A
+          MOV    A,R5
+          SUBB   A,R6
+          JC     NDV422
+          MOV    R5,A
+          MOV    A,R1
+          MOV    R2,A
+          INC    B
+          SJMP   NDV421
+NDV422   :PUSH   B
+          MOV    B,#10H
+NDV423   :CLR    C
+          MOV    A,R4
+          RLC    A
+          MOV    R4,A
+          MOV    A,R3
+          RLC    A
+          MOV    R3,A
+          MOV    A,R2
+          RLC    A
+          MOV    R2,A
+          XCH    A,R5
+          RLC    A
+          XCH    A,R5
+          MOV    F0,C
+          CLR    C
+          SUBB   A,R7
+          MOV    R1,A
+          MOV    A,R5
+          SUBB   A,R6
+          JB     F0,NCV424
+          JC     NDV425
+NCV424   :MOV    R5,A
+          MOV    A,R1
+          MOV    R2,A
+          INC    R4
+NDV425   :DJNZ   B,NDV423
+          POP    A
+          CLR    OV
+          JNZ    NDV426
+          SETB   OV
+NDV426   :XCH    A,R2
+          MOV    R7,A
+          MOV    A,R5
+          MOV    R6,A
+          POP    A
+          MOV    R1,A
+          RET
+
+
+LED_DATA:
+;--  ???????:E:\51??\LAMP60X16-V1.5\LAMP60x16-V1.5\250123\words(out of duty)\0-1.bmp  --
+;--  ??x??=60x16  --
+;--  ????8???,????:??x??=64x16  --
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,00H,00H,00H,00H,00H,00H,0F0H
+DB  00H,00H,00H,0E0H,00H,00H,00H,0F0H,1CH,80H,01H,0F0H,7CH,00H,06H,0F0H
+DB  3EH,80H,01H,30H,0FCH,00H,06H,0F0H,77H,80H,01H,30H,0CCH,01H,06H,0F0H
+DB  63H,0DBH,0C7H,0FBH,8CH,6DH,0DFH,0FCH,63H,0DBH,0E7H,0FFH,8CH,6DH,0DFH,0FCH
+DB  63H,9BH,61H,36H,8CH,6DH,0C6H,0FCH,63H,9BH,61H,36H,8CH,6DH,0C6H,0FCH
+DB  77H,9BH,61H,36H,0CCH,6DH,86H,0F7H,3EH,9FH,0E7H,37H,0FCH,7CH,9EH,0F3H
+DB  1CH,0EH,0C7H,33H,7CH,38H,9CH,0F1H,00H,00H,00H,00H,00H,00H,0C0H,0F0H
+DB  00H,00H,00H,00H,00H,00H,60H,0F0H,00H,00H,00H,00H,00H,00H,00H,0F0H
+
+;--  ???????:E:\51??\LAMP60X16-V1.5\LAMP60x16-V1.5\250215\(???? ??????)words\0-1.bmp  --
+;--  ??x??=60x16  --
+;--  ????8???,????:??x??=64x16  --
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,00H,00H,00H,00H,00H,00H,0F0H
+DB  00H,00H,00H,00H,00H,00H,03H,0F0H,1BH,00H,00H,26H,0FCH,01H,03H,0F0H
+DB  1BH,00H,00H,6EH,0FEH,01H,03H,0F0H,00H,00H,30H,6CH,38H,60H,0C3H,0F0H
+DB  08H,40H,30H,6CH,0EH,60H,0C3H,0F0H,0CH,0C0H,00H,6CH,22H,40H,03H,0F0H
+DB  1AH,80H,19H,6CH,73H,40H,73H,0F0H,1BH,0EH,75H,6CH,23H,40H,0F3H,0F1H
+DB  1FH,2DH,0E1H,6CH,06H,40H,83H,0F3H,0F0H,0EDH,0FFH,6FH,0FEH,61H,0FFH,0F7H
+DB  70H,0CEH,0F7H,2FH,0F8H,3CH,0FFH,0FFH,00H,00H,00H,00H,00H,1CH,00H,0F0H
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,00H,00H,00H,00H,00H,00H,0F0H
+
+
+;--  ???????:E:\51??\LAMP60X16-V1.5\LAMP60x16-V1.5\250123\words( Available )\????\1-1.bmp  --
+;--  ??x??=60x16  --
+;--  ????8???,????:??x??=64x16  --
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,00H,00H,00H,00H,00H,00H,0F0H
+DB  38H,00H,00H,0CCH,00H,0CH,18H,0F0H,38H,00H,00H,0CCH,00H,0CH,18H,0F0H
+DB  7CH,0C7H,01H,0C0H,00H,0CH,18H,0F0H,6CH,0C6H,78H,0CCH,78H,7CH,18H,0F3H
+DB  6CH,0C6H,0CCH,0CCH,0CCH,0DCH,98H,0F7H,0C6H,6CH,0C0H,0CCH,0C0H,8CH,0D9H,0FCH
+DB  0C6H,6CH,0F0H,0CCH,0F0H,8CH,0D9H,0FCH,0FEH,6CH,0D8H,0CCH,0D8H,8CH,0D9H,0FFH
+DB  0C6H,7CH,0CCH,0CCH,0CCH,8CH,0D9H,0F0H,0C7H,39H,0ECH,0CCH,0ECH,0DCH,0D8H,0FCH
+DB  83H,39H,78H,0CCH,78H,7CH,98H,0F7H,00H,00H,00H,00H,00H,00H,00H,0F0H
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,00H,00H,00H,00H,00H,00H,0F0H
+
+;--  ???????:E:\51??\LAMP60X16-V1.5\LAMP60x16-V1.5\250215\(?????)words\1-1.bmp  --
+;--  ??x??=60x16  --
+;--  ????8???,????:??x??=64x16  --
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,00H,18H,00H,80H,19H,00H,0F0H
+DB  00H,00H,3CH,00H,0C0H,3FH,00H,0F0H,00H,00H,18H,00H,80H,19H,00H,0F0H
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,00H,3CH,00H,00H,00H,38H,0F0H
+DB  00H,06H,7EH,60H,00H,0EH,0FCH,0F0H,00H,0EH,66H,0F0H,00H,0EH,0EEH,0F0H
+DB  00H,0EH,66H,98H,01H,0EH,0C7H,0F0H,00H,1CH,7CH,98H,01H,8FH,0EFH,0F0H
+DB  00H,0FCH,3FH,0F0H,0FFH,0FFH,0FFH,0F0H,00H,0FCH,1FH,0E0H,0FFH,0FDH,78H,0F0H
+DB  00H,0EH,00H,0C0H,00H,00H,00H,0F0H,00H,07H,00H,0E0H,00H,00H,00H,0F0H
+DB  0F0H,03H,00H,7EH,00H,00H,00H,0F0H,0F0H,01H,00H,3EH,00H,00H,00H,0F0H
+
+;--  ???????:E:\51??\LAMP60X16-V1.5\LAMP60x16-V1.5\250123\words(Hired)\????\2-1.bmp  --
+;--  ??x??=60x16  --
+;--  ????8???,????:??x??=64x16  --
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,80H,83H,73H,00H,00H,00H,1CH,0F0H
+DB  80H,83H,73H,00H,00H,00H,1CH,0F0H,80H,83H,73H,00H,00H,00H,1CH,0F0H
+DB  80H,83H,03H,00H,00H,00H,1CH,0F0H,80H,83H,73H,6EH,7CH,0E0H,1DH,0F0H
+DB  80H,83H,73H,7EH,0FEH,0F0H,1FH,0F0H,80H,0FFH,73H,1EH,0C7H,79H,1EH,0F0H
+DB  80H,0FFH,73H,0EH,0C7H,39H,1CH,0F0H,80H,83H,73H,0EH,0FFH,39H,1CH,0F0H
+DB  80H,83H,73H,0EH,0FFH,39H,1CH,0F0H,80H,83H,73H,0EH,07H,38H,1CH,0F0H
+DB  80H,83H,73H,0EH,0FH,79H,1EH,0F0H,80H,83H,73H,0EH,0FEH,0F1H,1FH,0F0H
+DB  80H,83H,73H,0EH,0FCH,0E0H,1DH,0F0H,00H,00H,00H,00H,00H,00H,00H,0F0H
+
+;--  ???????:E:\51??\LAMP60X16-V1.5\LAMP60x16-V1.5\250215\(?????)words\2-1.bmp  --
+;--  ??x??=60x16  --
+;--  ????8???,????:??x??=64x16  --
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,03H,00H,00H,00H,06H,00H,0F0H
+DB  00H,07H,00H,00H,00H,06H,00H,0F0H,00H,07H,00H,06H,80H,19H,00H,0F0H
+DB  00H,06H,00H,0FH,80H,19H,00H,0F0H,00H,06H,00H,06H,00H,00H,0E0H,0F0H
+DB  18H,06H,03H,00H,00H,60H,0F0H,0F3H,18H,86H,07H,1FH,60H,66H,0B8H,0F3H
+DB  18H,0C6H,0CH,1FH,60H,66H,1CH,0F3H,0CH,0C6H,0CH,0EH,0E0H,6EH,0BEH,0F3H
+DB  0CH,86H,0FFH,0FFH,0FFH,0FFH,0FFH,0F3H,1CH,06H,0FFH,0FBH,0BFH,0FBH,0E3H,0F1H
+DB  0F8H,07H,06H,00H,00H,00H,00H,0F0H,0F0H,03H,07H,00H,00H,00H,00H,0F0H
+DB  00H,0F0H,03H,00H,00H,00H,00H,0F0H,00H,0F0H,01H,00H,00H,00H,00H,0F0H
+
+;--  ???????:E:\51??\LAMP60X16-V1.5\LAMP60x16-V1.5\250123\words(Booked)\????\3-1.bmp  --
+;--  ??x??=60x16  --
+;--  ????8???,????:??x??=64x16  --
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,00H,00H,00H,80H,03H,00H,00H,0F7H
+DB  7FH,00H,00H,80H,03H,00H,00H,0F7H,0FFH,01H,00H,80H,03H,00H,00H,0F7H
+DB  0C7H,01H,00H,80H,03H,00H,00H,0F7H,0C7H,01H,00H,80H,03H,00H,00H,0F7H
+DB  0C7H,0E1H,83H,8FH,73H,7CH,70H,0F7H,7FH,0F0H,0C7H,9FH,3BH,0FEH,0F8H,0F7H
+DB  0FFH,39H,0EEH,0B8H,3BH,0C7H,9DH,0F7H,0C7H,3BH,0EEH,0B8H,1FH,0FFH,1DH,0F7H
+DB  87H,3BH,0EEH,0B8H,1FH,0FFH,1DH,0F7H,87H,3BH,0EEH,0B8H,3BH,07H,1CH,0F7H
+DB  0C7H,3BH,0EEH,0B8H,3BH,0FH,9DH,0F7H,0FFH,0F1H,0C7H,9FH,7BH,0FEH,0F9H,0F7H
+DB  0FFH,0E0H,83H,8FH,73H,0FCH,70H,0F7H,00H,00H,00H,00H,00H,00H,00H,0F0H
+
+;--  ???????:E:\51??\LAMP60X16-V1.5\LAMP60x16-V1.5\250215\(?????)words\3-1.bmp  --
+;--  ??x??=60x16  --
+;--  ????8???,????:??x??=64x16  --
+DB  00H,00H,00H,00H,00H,00H,00H,0F0H,0C0H,00H,00H,00H,00H,00H,00H,0F0H
+DB  0E0H,01H,00H,00H,00H,00H,00H,0F0H,0C0H,00H,00H,00H,00H,00H,00H,0F0H
+DB  00H,00H,0C0H,03H,0E0H,01H,0E0H,0F0H,0C0H,80H,0E1H,0FH,0F0H,07H,0F0H,0F3H
+DB  0C0H,0C1H,03H,1FH,80H,0FH,0B8H,0F3H,0C0H,61H,06H,3CH,00H,1EH,1CH,0F3H
+DB  80H,61H,06H,78H,00H,3CH,0BEH,0F3H,80H,0C1H,0FFH,0FFH,0FFH,0FFH,0FFH,0F3H
+DB  80H,81H,0FFH,0FFH,0FFH,0FFH,0E3H,0F1H,0C0H,01H,03H,00H,00H,00H,00H,0F0H
+DB  0E0H,80H,03H,03H,00H,00H,00H,0F0H,7CH,0F8H,81H,07H,00H,00H,00H,0F0H
+DB  3CH,0F8H,00H,03H,00H,00H,00H,0F0H,00H,00H,00H,00H,00H,00H,00H,0F0H
+
+      END
